@@ -1,14 +1,13 @@
 # GCS machine translation
 
 A GCS-SSC extension that translates English/French form pairs using
-[`nmt-enfr`](https://github.com/omarmir/nmt-enfr), pinned to commit
-`6bb66e0fcb45391e363d4da88a7329241c515c89`.
+[`nmt-enfr`](https://github.com/omarmir/nmt-enfr), pinned in the [package manifest](package.json).
 
 Enable it under an Agency’s Extensions tab and configure the Agency glossary.
 Glossaries use the shared compact table with English/French columns and row
 edit/delete actions. Add term and Edit open a medium-sized draft modal; Save
 term validates both languages and uniqueness, while Cancel leaves the glossary
-unchanged. The table adapter requires SDK 0.3.9.
+unchanged.
 
 Enable it on each Stream that should offer translation, optionally adding Stream
 terms. Stream terms override Agency terms by the source language term, ignoring
@@ -17,7 +16,7 @@ are mandatory; duplicate terms in either language are rejected. Glossaries have
 at most 500 entries per scope, with 250 characters per term.
 
 A small outlined text button appears below editable, mounted bilingual input/textarea
-pairs exposed through SDK 0.3.8’s `bilingual-field.after` capability. The host
+pairs exposed through the SDK’s `bilingual-field.after` capability. The host
 supplies the current source, target and a guarded update callback. Translation
 changes only the draft. Use the form’s regular Save action after reviewing it.
 Existing target text requires confirmation. Changing either field, switching
